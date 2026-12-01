@@ -89,6 +89,16 @@ strong {
   font-size: 14px;
 }
 
+body {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+}
+
 h2 {
   margin: 0;
   font-weight: normal;
@@ -132,4 +142,160 @@ h2 {
 
 span.highlight {
   background-color: #ffffd0;
+}
+
+.research, .internships {
+  padding: 20px clamp(16px, 2.5vw, 20px) 8px;
+}
+
+.research > h2, .internships > h2 {
+  margin-bottom: 24px;
+}
+
+.publication, .internship {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  align-items: start;
+  column-gap: clamp(20px, 3vw, 32px);
+}
+
+.publication {
+  grid-template-areas: "figure citation" "figure summary";
+  row-gap: 6px;
+}
+
+.publication + .publication {
+  margin-top: 32px;
+}
+
+.publication-figure {
+  grid-area: figure;
+  display: block;
+}
+
+.publication-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.publication-citation {
+  grid-area: citation;
+}
+
+.publication .papertitle {
+  margin: 0 0 4px;
+  font-size: 0.875rem;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.publication-authors, .publication-meta, .publication-summary {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.publication-authors span, .publication-authors small {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.publication-authors sup {
+  line-height: 0;
+}
+
+.publication-authors small {
+  color: #525252;
+  font-size: 0.8125rem;
+}
+
+.publication-meta {
+  margin-top: 3px;
+}
+
+.publication-meta span {
+  margin: 0 0.25em;
+  color: #666;
+}
+
+.publication-summary {
+  grid-area: summary;
+}
+
+.internships {
+  margin-top: 8px;
+}
+
+.internship {
+  align-items: center;
+}
+
+.internship-logo {
+  display: block;
+  width: min(100%, 9rem);
+}
+
+.internship-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.internship-role {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.internship-dates {
+  margin: 2px 0 0;
+  line-height: 1.45;
+  color: #525252;
+}
+
+.site-footer {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 800px;
+  margin: auto auto 0;
+  padding: 36px clamp(12px, 2.5vw, 20px) 12px;
+  text-align: center;
+}
+
+.site-footer p {
+  border-top: 1px solid #e5e5e5;
+  margin: 0;
+  padding-top: 14px;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: #525252;
+}
+
+.site-footer a {
+  font-size: inherit;
+}
+
+@media (max-width: 640px) {
+  .research, .internships {
+    padding-inline: 12px;
+  }
+
+  .publication {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "citation" "figure" "summary";
+    row-gap: 12px;
+  }
+
+  .internship {
+    grid-template-columns: clamp(5.5rem, 24vw, 7rem) minmax(0, 1fr);
+    column-gap: 16px;
+  }
+
+  .publication .papertitle, .internship-role {
+    font-size: 1rem;
+  }
+
+  .publication-figure {
+    width: min(100%, 22rem);
+  }
 }
